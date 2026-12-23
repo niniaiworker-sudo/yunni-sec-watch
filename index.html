@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>資安產業觀察站 · 財金研究室</title>
+<style>
+:root{--green:#56664d;--ink:#383d35;--sage:#93a187;--earth:#a38b70;--paper:#f1f0e8;--line:#d9dcd0;--up:#b05a45;--down:#56664d}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;line-height:1.75}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU',serif;font-weight:600;line-height:1.35}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#faf9f5}
+.brandbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:.8rem;color:var(--green);letter-spacing:.12em}
+.hero{padding:34px 0 26px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:.1em;margin:0 0 8px}
+.hero .sub{color:var(--green);letter-spacing:.06em;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem}
+.meta span{border:1px solid var(--line);background:var(--paper);padding:4px 12px;border-radius:2px}
+section{padding:30px 0 8px}
+h2{font-size:1.5rem;letter-spacing:.08em;margin:0 0 4px;border-left:4px solid var(--sage);padding-left:12px}
+h2 small{font-size:.75rem;color:var(--earth);letter-spacing:.15em;font-family:'Noto Sans TC',sans-serif;font-weight:400;margin-left:10px}
+h3{font-size:1.02rem;color:var(--green);margin:26px 0 12px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:#fff;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-top .name{font-family:'Noto Serif TC','PMingLiU',serif;font-size:1.12rem;font-weight:600}
+.card-top .code{font-size:.7rem;color:var(--earth);letter-spacing:.06em;white-space:nowrap}
+.biz{font-size:.74rem;color:#7a7f74;min-height:2.2em}
+.price-row{display:flex;align-items:baseline;gap:10px}
+.price{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
+.unit{font-size:.7rem;color:#7a7f74}
+.chg{font-size:.8rem;font-weight:600}
+.chg.up{color:var(--up)}.chg.down{color:var(--down)}.chg.flat{color:#7a7f74}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:.76rem;border-top:1px dashed var(--line);padding-top:10px}
+.stats small{display:block;color:#8b9083;font-size:.66rem;letter-spacing:.08em}
+.score-ph{margin-top:auto;border:1px dashed var(--sage);background:var(--paper);color:var(--green);font-size:.72rem;text-align:center;padding:7px 4px;letter-spacing:.1em}
+.score-box{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.score-line{display:flex;align-items:baseline;gap:8px}
+.score-num{font-size:1.55rem;font-weight:700;color:var(--green);font-family:'Noto Serif TC','PMingLiU',serif;line-height:1}
+.score-max{font-size:.68rem;color:#8b9083}
+.verdict{margin-left:auto;font-size:.66rem;padding:2px 8px;border-radius:2px;letter-spacing:.04em;border:1px solid var(--line);background:var(--paper);color:#6d7266;white-space:nowrap}
+.verdict.v-buy{color:#fff;background:var(--green);border-color:var(--green)}
+.verdict.v-careful{color:var(--green);background:#fff;border-color:var(--sage)}
+.verdict.v-watch{color:var(--earth);background:#fff;border-color:var(--earth)}
+.verdict.v-fail{color:var(--up);background:#fff;border-color:var(--up)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 5px}
+.chips span{border:1px solid var(--line);background:var(--paper);color:#6d7266;font-size:.62rem;padding:1px 3px;text-align:center;white-space:nowrap;overflow:hidden}
+.chips span.z{color:#b9bdb2;background:transparent}
+.score-vals{font-size:.66rem;color:#6d7266}
+.buy-point{font-size:.72rem;color:#6d7266}
+.buy-point b{color:var(--green)}
+.buy-point.hit b{color:var(--up)}
+.score-notes{font-size:.62rem;color:#8b9083;line-height:1.5}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.news-item{border:1px solid var(--line);background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.news-meta{display:flex;gap:10px;align-items:center;font-size:.66rem;color:#8b9083;letter-spacing:.05em}
+.news-src{color:var(--earth);border:1px solid var(--line);background:var(--paper);padding:1px 7px;border-radius:2px}
+.news-title{font-size:.88rem;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.5}
+.news-title:hover{color:var(--green);text-decoration:underline}
+.news-sum{font-size:.72rem;color:#6d7266;line-height:1.6}
+.news-foot{font-size:.7rem;color:#8b9083;margin-top:10px}
+.news-orig{font-size:.64rem;color:#9aa091;line-height:1.45;margin-top:auto;word-break:break-word}
+.name-link{color:inherit;text-decoration:none;border-bottom:1px dotted var(--sage)}
+.name-link:hover{color:var(--green)}
+.note{border:1px solid var(--line);background:var(--paper);padding:16px 20px;font-size:.82rem;margin:14px 0}
+.note b{color:var(--green)}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--paper);padding:26px 0 34px;font-size:.78rem;color:#6d7266}
+footer .motto{font-family:'Noto Serif TC','PMingLiU',serif;color:var(--green);font-size:1rem;letter-spacing:.2em;margin-bottom:8px}
+.disclaim{margin-top:10px;color:#8b9083}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brandbar"><span>耘霓創研室 YUNNI LAB</span><span>財金研究室 · FINANCIAL RESEARCH</span></div>
+  <div class="hero">
+    <h1>資安產業觀察站</h1>
+    <p class="sub">台股 × 美股 20 檔資安股 · 評分 × 甜蜜買點 × 產業新聞</p>
+    <div class="meta">
+      <span>資料更新：2026-12-22T10:46:37+08:00</span>
+      <span>來源：yfinance</span>
+      <span>台股 10 檔 · 美股 10 檔</span>
+      <span>價格成功：20/20</span>
+      <span>評分完成：20/20</span>
+      <span>產業新聞：25 則</span>
+      <span>v0.5</span>
+    </div>
+  </div>
+</div></header>
+<main class="wrap"><section><h2>產業新聞<small>INDUSTRY NEWS · 近 5 日 · 共 25 則</small></h2><div class="news-grid"><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener">Scylla 攻擊者重新使用被盜憑證 ScyllaDB 已從 Jenkins 中刪除</a><div class="news-sum">據 NebuSec 稱，上週闖入 Scylla Cloud 的攻擊者於週六再次入侵，使用的是 ScyllaDB 已從其 Jenkins 建置伺服器中刪除的被盜憑證。</div><div class="news-orig">Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html" target="_blank" rel="noopener">WhatsApp 開始推出一對一聊天的混合後量子加密</a><div class="news-sum">母公司 Meta 週一表示，WhatsApp 已開始推出混合後量子保護，用於行動和網路上一對一聊天的端對端加密。此次升級與現有的</div><div class="news-orig">WhatsApp Begins Rolling Out Hybrid Post-Quantum Encryption for One-on-One Chats</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">Ivanti 漏洞背後的駭客使用他們創建的應用程式機密登入 Microsoft 租用戶</a><div class="news-sum">使用從 Ivanti 雲端服務台竊取的憑證存取客戶的 Microsoft 環境的攻擊者為那裡的其他應用程式創建了自己的機密，並使用</div><div class="news-orig">Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener">金融服務巨擘 Voya 揭露影響顧問的資料外洩事件</a><div class="news-sum">美國金融服務公司 Voya Financial 揭露了一起資料外洩事件，此前攻擊者攻破了該公司的線上入口網站並竊取了數千名財務顧問的個人資訊。 [...]</div><div class="news-orig">Financial services giant Voya discloses data breach affecting advisors</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">ServiceNow 警告 AI Platform 零日攻擊被利用</a><div class="news-sum">ServiceNow 警告客戶修補其 AI 平台中的一個嚴重嚴重的零日漏洞，威脅者一直在利用該漏洞。 [...]</div><div class="news-orig">ServiceNow warns of AI Platform zero-day exploited in attacks</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/" target="_blank" rel="noopener">男子承認在 1.9 億美元竊盜案中洗錢被盜加密貨幣</a><div class="news-sum">一名擁有以色列和俄羅斯雙重國籍的公民承認，他在 2022 年 8 月的 Nomad Bridge 加密貨幣盜竊案中竊取了近 300 萬美元，這是 DeFi（去中心化金融機構）最大的駭客攻擊之一。</div><div class="news-orig">Man pleads guilty to laundering crypto stolen in $190 million heist</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/uk-tax-office-receives-reprimand-following-major-data-breach" target="_blank" rel="noopener">英國稅務局因重大資料外洩而受到譴責</a><div class="news-sum">《資訊安全》雜誌披露，英國資料保護監管機構在未能解決關鍵安全問題後向英國稅務海關總署發出正式譴責</div><div class="news-orig">UK tax office receives reprimand following major data breach</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/unsecured-database-linked-to-sugarbabies-co-exposes-millions-of-user-files" target="_blank" rel="noopener">連結到 SugarBabies.co 的不安全資料庫暴露了數百萬個使用者文件</a><div class="news-sum">Tech Radar 最先報導，與約會平台 SugarBabies.co 連結的不安全資料庫已暴露超過 220 萬個文件，其中包括敏感的個人圖像和身分文件。</div><div class="news-orig">Unsecured database linked to SugarBabies.co exposes millions of user files</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/identity-verification-provider-au10tix-reports-data-breach" target="_blank" rel="noopener">身份驗證提供者 AU10TIX 報告資料洩露</a><div class="news-sum">根據 Biometric Update 報告，身分驗證提供者 AU10TIX 最近遭受重大資料洩露，洩露了屬於幾家主要銀行客戶的敏感個人資訊。</div><div class="news-orig">Identity verification provider AU10TIX reports data breach</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/openwrt-releases-fix-for-critical-root-access-vulnerability" target="_blank" rel="noopener">OpenWrt 發布針對關鍵 root 存取漏洞的修復</a><div class="news-sum">正如 The Hacker News 中所述，OpenWrt 專案已發布版本 25.12.7，以解決一個嚴重的安全漏洞，該漏洞允許未經身份驗證的攻擊者以 root 身份執行命令。</div><div class="news-orig">OpenWrt releases fix for critical root access vulnerability</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/abstract-security-launches-tools-to-counter-ai-driven-cyberattacks" target="_blank" rel="noopener">Abstract Security 推出工具來應對人工智慧驅動的網路攻擊</a><div class="news-sum">根據 Silicon Angle 報導，Abstract Security Inc. 推出了 Abstract Agentic 偵測和回應，這是一個旨在識別和消除人工智慧代理執行的網路攻擊的平台</div><div class="news-orig">Abstract Security launches tools to counter AI-driven cyberattacks</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/supply-chain-attacks-target-pymilvus-and-open-interpreter" target="_blank" rel="noopener">供應鏈攻擊針對 PyMilvus 和 Open Interpreter</a><div class="news-sum">根據《駭客新聞》的見解，研究人員發現了針對 PyMilvus Python SDK 和 Open Interpreter 專案的重大軟體供應鏈攻擊。</div><div class="news-orig">Supply chain attacks target PyMilvus and Open Interpreter</div></div></div><div class="news-foot">標題與摘要為機器翻譯（Google Translate／MyMemory）之繁體中文，英文原文列於各則下方、連結原文；來源：國際資安媒體 RSS。</div></section><div class="note"><b>評分說明：</b>九項指標、滿分 95 分（董監持股指標已移除），公式移植自 Excel【IRRRIR表】：PER 10／ROE 20／IRR 20／配息或庫藏股 10／市值龍頭 5／RIR 10／簡單不變企業 5／GDP 10／常利 5。「甜蜜買點」＝五年 EPS 平均 × 12（12 倍還原價）；「IRR」為八年投影內部報酬率（ROE 平均 ≥35% 或 NAV 不足時改用還原價公式）。判定：IRR＜12% 為「貴了」；總分 ≥90 買進、≥70 謹慎考慮、≥60 觀察、＜60 不合格。「簡單不變企業」與「GDP 高低點」待主理人輸入，目前以 0 分計；GAAP 虧損股之 PER／甜蜜買點公式不適用，以 0 分計並附註。財報年數標 <b>*</b> 者為上市歷史不足或年數少於 5 年。</div><section><h2>台股資安股<small>TAIWAN · 上市 .TW / 上櫃 .TWO</small></h2><h3>資安服務（2）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/7765_TW.html">中華資安</a></span><span class="code">7765.TW</span></div>
+  <div class="biz">資安監控、事件應變、網路防護</div>
+  <div class="price-row"><span class="price">589.00</span><span class="unit">元</span><span class="chg up">▲ +3.88%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$239.6 億</div>
+    <div><small>PER（TTM）</small>46.0</div>
+    <div><small>殖利率</small>1.87%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>208.61 – 622.0</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">40</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR -13.3% · ROE 平均 19.5%</div><div class="buy-point">甜蜜買點 <b>NT$ 105.8</b> · 現價高出 457%</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/6690_TWO.html">安碁資訊</a></span><span class="code">6690.TWO</span></div>
+  <div class="biz">SOC 監控、檢測與顧問</div>
+  <div class="price-row"><span class="price">363.50</span><span class="unit">元</span><span class="chg down">▼ -0.68%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$109.0 億</div>
+    <div><small>PER（TTM）</small>29.6</div>
+    <div><small>殖利率</small>2.70%</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>149.33 – 390.5</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">20</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR -7.3% · ROE 平均 9.1%</div><div class="buy-point">甜蜜買點 <b>NT$ 109.0</b> · 現價高出 233%</div></div>
+</div></div><h3>身分與加密（2）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/6865_TWO.html">偉康科技</a></span><span class="code">6865.TWO</span></div>
+  <div class="biz">身分驗證、存取管理</div>
+  <div class="price-row"><span class="price">60.10</span><span class="unit">元</span><span class="chg up">▲ +9.87%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$9.3 億</div>
+    <div><small>PER（TTM）</small>—</div>
+    <div><small>殖利率</small>2.82%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>23.85 – 60.1</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">20</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR 2.7%</div><div class="buy-point">甜蜜買點 <b>NT$ 27.0</b> · 現價高出 123%</div><div class="score-notes">NAV 或 EPS 不足，ROE 無法計算</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/8272_TWO.html">全景軟體</a></span><span class="code">8272.TWO</span></div>
+  <div class="biz">身分認證、數位簽章</div>
+  <div class="price-row"><span class="price">200.50</span><span class="unit">元</span><span class="chg up">▲ +9.86%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$38.1 億</div>
+    <div><small>PER（TTM）</small>45.0</div>
+    <div><small>殖利率</small>1.69%</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>60.0 – 200.5</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">20</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR -12.4%</div><div class="buy-point">甜蜜買點 <b>NT$ 53.6</b> · 現價高出 274%</div><div class="score-notes">NAV 或 EPS 不足，ROE 無法計算</div></div>
+</div></div><h3>代理與整合（3）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/3029_TW.html">零壹</a></span><span class="code">3029.TW</span></div>
+  <div class="biz">資安產品代理、導入與技術服務</div>
+  <div class="price-row"><span class="price">170.00</span><span class="unit">元</span><span class="chg down">▼ -0.87%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$280.8 億</div>
+    <div><small>PER（TTM）</small>21.6</div>
+    <div><small>殖利率</small>3.41%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>92.1 – 179.5</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">45</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">IRR -4.0% · ROE 平均 16.5%</div><div class="buy-point">甜蜜買點 <b>NT$ 60.4</b> · 現價高出 181%</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/7714_TWO.html">創泓科技</a></span><span class="code">7714.TWO</span></div>
+  <div class="biz">資安產品代理、導入與技術服務</div>
+  <div class="price-row"><span class="price">239.50</span><span class="unit">元</span><span class="chg up">▲ +1.91%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$50.3 億</div>
+    <div><small>PER（TTM）</small>24.5</div>
+    <div><small>殖利率</small>2.34%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>112.63 – 254.0</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">40</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR -7.3% · ROE 平均 19.1%</div><div class="buy-point">甜蜜買點 <b>NT$ 60.3</b> · 現價高出 297%</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/6112_TW.html">邁達特</a></span><span class="code">6112.TW</span></div>
+  <div class="biz">資安產品代理、導入與技術服務</div>
+  <div class="price-row"><span class="price">48.35</span><span class="unit">元</span><span class="chg up">▲ +0.21%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$91.1 億</div>
+    <div><small>PER（TTM）</small>20.3</div>
+    <div><small>殖利率</small>3.56%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>37.0 – 63.5</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">20</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR -3.3% · ROE 平均 8.2%</div><div class="buy-point">甜蜜買點 <b>NT$ 23.1</b> · 現價高出 109%</div></div>
+</div></div><h3>綜合資訊服務（3）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/6214_TW.html">精誠</a></span><span class="code">6214.TW</span></div>
+  <div class="biz">資安為企業資訊服務之一部分</div>
+  <div class="price-row"><span class="price">206.00</span><span class="unit">元</span><span class="chg down">▼ -2.37%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$560.8 億</div>
+    <div><small>PER（TTM）</small>19.0</div>
+    <div><small>殖利率</small>3.13%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>100.05 – 212.5</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">25</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">IRR -4.5% · ROE 平均 10.1%</div><div class="buy-point">甜蜜買點 <b>NT$ 77.8</b> · 現價高出 165%</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/2480_TW.html">敦陽科</a></span><span class="code">2480.TW</span></div>
+  <div class="biz">資安為企業資訊服務之一部分</div>
+  <div class="price-row"><span class="price">201.00</span><span class="unit">元</span><span class="chg down">▼ -4.06%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$213.8 億</div>
+    <div><small>PER（TTM）</small>20.4</div>
+    <div><small>殖利率</small>3.98%</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>128.75 – 213.0</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">45</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">IRR -2.4% · ROE 平均 22.5%</div><div class="buy-point">甜蜜買點 <b>NT$ 88.8</b> · 現價高出 126%</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/2471_TW.html">資通</a></span><span class="code">2471.TW</span></div>
+  <div class="biz">資安為企業資訊服務之一部分</div>
+  <div class="price-row"><span class="price">101.50</span><span class="unit">元</span><span class="chg up">▲ +3.26%</span></div>
+  <div class="stats">
+    <div><small>市值</small>NT$48.0 億</div>
+    <div><small>PER（TTM）</small>19.9</div>
+    <div><small>殖利率</small>3.48%</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>44.01 – 108.0</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">40</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="">配息 10</span><span class="z">龍頭 0</span><span class="">RIR 10</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">IRR -3.9% · ROE 平均 17.4%</div><div class="buy-point">甜蜜買點 <b>NT$ 40.5</b> · 現價高出 151%</div></div>
+</div></div></section><section><h2>美股資安股<small>US MARKET</small></h2><h3>端點防護（2）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/CRWD.html">CrowdStrike</a></span><span class="code">CRWD</span></div>
+  <div class="biz">裝置與工作負載威脅偵測</div>
+  <div class="price-row"><span class="price">256.12</span><span class="unit">USD</span><span class="chg up">▲ +0.38%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$264.0 B</div>
+    <div><small>PER（TTM）</small>1,970.2</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>85.68 – 286.99</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">5</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="">龍頭 5</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">ROE 平均 -1.8%</div><div class="score-notes">最新年度 GAAP 虧損（EPS≤0），PER 與甜蜜買點公式不適用；配息率無法計算（EPS≤0 或無資料）</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/S.html">SentinelOne</a></span><span class="code">S</span></div>
+  <div class="biz">裝置與工作負載威脅偵測</div>
+  <div class="price-row"><span class="price">34.05</span><span class="unit">USD</span><span class="chg up">▲ +0.12%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$11.8 B</div>
+    <div><small>PER（TTM）</small>—</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>11.81 – 34.95</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">0</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">ROE 平均 -36.6%</div><div class="score-notes">最新年度 GAAP 虧損（EPS≤0），PER 與甜蜜買點公式不適用；配息率無法計算（EPS≤0 或無資料）</div></div>
+</div></div><h3>網路安全平台（2）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/PANW.html">Palo Alto Networks</a></span><span class="code">PANW</span></div>
+  <div class="biz">防火牆及企業網路防護</div>
+  <div class="price-row"><span class="price">493.26</span><span class="unit">USD</span><span class="chg up">▲ +1.19%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$405.0 B</div>
+    <div><small>PER（TTM）</small>822.1</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>139.57 – 503.5</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">10</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="">龍頭 5</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">IRR -30.8% · ROE 平均 3.4%</div><div class="buy-point">甜蜜買點 <b>US$ 18.8</b> · 現價高出 2518%</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/FTNT.html">Fortinet</a></span><span class="code">FTNT</span></div>
+  <div class="biz">防火牆及企業網路防護</div>
+  <div class="price-row"><span class="price">195.13</span><span class="unit">USD</span><span class="chg up">▲ +2.80%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$143.4 B</div>
+    <div><small>PER（TTM）</small>60.2</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>73.55 – 197.13</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">30</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="">龍頭 5</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">IRR -65.3% · ROE 平均 65.6%</div><div class="buy-point">甜蜜買點 <b>US$ 21.6</b> · 現價高出 803%</div></div>
+</div></div><h3>雲端與零信任（2）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/ZS.html">Zscaler</a></span><span class="code">ZS</span></div>
+  <div class="biz">雲端存取、網路及應用程式防護</div>
+  <div class="price-row"><span class="price">286.19</span><span class="unit">USD</span><span class="chg up">▲ +0.61%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$47.0 B</div>
+    <div><small>PER（TTM）</small>—</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>114.62 – 309.58</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">0</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">ROE 平均 -3.2%</div><div class="score-notes">最新年度 GAAP 虧損（EPS≤0），PER 與甜蜜買點公式不適用；配息率無法計算（EPS≤0 或無資料）</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/NET.html">Cloudflare</a></span><span class="code">NET</span></div>
+  <div class="biz">雲端存取、網路及應用程式防護</div>
+  <div class="price-row"><span class="price">398.00</span><span class="unit">USD</span><span class="chg up">▲ +6.18%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$142.6 B</div>
+    <div><small>PER（TTM）</small>—</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>158.83 – 398.0</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">0</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-vals">ROE 平均 -9.1%</div><div class="score-notes">最新年度 GAAP 虧損（EPS≤0），PER 與甜蜜買點公式不適用；配息率無法計算（EPS≤0 或無資料）</div></div>
+</div></div><h3>身分安全（1）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/OKTA.html">Okta</a></span><span class="code">OKTA</span></div>
+  <div class="biz">登入與身分管理</div>
+  <div class="price-row"><span class="price">224.23</span><span class="unit">USD</span><span class="chg up">▲ +0.16%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$39.2 B</div>
+    <div><small>PER（TTM）</small>107.3</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>62.66 – 244.99</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">5</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">ROE 平均 -1.4%</div><div class="score-notes">五年 EPS 平均≤0，甜蜜買點公式不適用；配息率無法計算（EPS≤0 或無資料）</div></div>
+</div></div><h3>漏洞管理（2）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/TENB.html">Tenable</a></span><span class="code">TENB</span></div>
+  <div class="biz">弱點掃描與曝險管理</div>
+  <div class="price-row"><span class="price">55.64</span><span class="unit">USD</span><span class="chg down">▼ -2.69%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$5.8 B</div>
+    <div><small>PER（TTM）</small>397.4</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>15.73 – 58.72</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">0</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-notes">最新年度 GAAP 虧損（EPS≤0），PER 與甜蜜買點公式不適用；NAV 或 EPS 不足，ROE 無法計算</div></div>
+</div><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/QLYS.html">Qualys</a></span><span class="code">QLYS</span></div>
+  <div class="biz">弱點掃描與曝險管理</div>
+  <div class="price-row"><span class="price">233.96</span><span class="unit">USD</span><span class="chg down">▼ -2.71%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$8.2 B</div>
+    <div><small>PER（TTM）</small>36.6</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>5 年</div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>74.51 – 255.98</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">25</span><span class="score-max">/ 95 分</span><span class="verdict v-expensive" title="貴了（IRR＜12%）">貴了</span></div><div class="chips"><span class="z">PER 0</span><span class="">ROE 20</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="">常利 5</span></div><div class="score-vals">IRR 1.4% · ROE 平均 25.0%</div><div class="buy-point">甜蜜買點 <b>US$ 50.6</b> · 現價高出 363%</div></div>
+</div></div><h3>資料安全（1）</h3><div class="grid"><div class="card">
+  <div class="card-top"><span class="name"><a class="name-link" href="stock/RBRK.html">Rubrik</a></span><span class="code">RBRK</span></div>
+  <div class="biz">資料保護與復原</div>
+  <div class="price-row"><span class="price">139.40</span><span class="unit">USD</span><span class="chg up">▲ +6.21%</span></div>
+  <div class="stats">
+    <div><small>市值</small>US$29.2 B</div>
+    <div><small>PER（TTM）</small>—</div>
+    <div><small>殖利率</small>—</div>
+    <div><small>財報年數</small>4 年 <span title="上市歷史不足或財報年數較少">*</span></div>
+    <div style="grid-column:1/-1"><small>52 週區間</small>42.25 – 139.92</div>
+  </div>
+  <div class="score-box"><div class="score-line"><span class="score-num">0</span><span class="score-max">/ 95 分</span><span class="verdict v-fail" title="不合格">不合格</span></div><div class="chips"><span class="z">PER 0</span><span class="z">ROE 0</span><span class="z">IRR 0</span><span class="z">配息 0</span><span class="z">龍頭 0</span><span class="z">RIR 0</span><span class="z">簡單 0</span><span class="z">GDP 0</span><span class="z">常利 0</span></div><div class="score-notes">最新年度 GAAP 虧損（EPS≤0），PER 與甜蜜買點公式不適用；NAV 或 EPS 不足，ROE 無法計算</div></div>
+</div></div></section></main>
+<footer><div class="wrap">
+  <div class="motto">靜心耕耘，自在探索。</div>
+  <div>耘霓創研室 YUNNI LAB · 財金研究室 · 資安產業觀察站 v0.5</div>
+  <div>頁面生成時間：2026-12-23 19:57（地端分析產出）</div>
+  <div class="disclaim">本站內容僅供研究參考，不構成任何投資建議；數據來自公開資料源，正確性以原始來源為準。</div>
+</div></footer>
+</body>
+</html>

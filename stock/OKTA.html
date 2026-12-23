@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Okta（OKTA）· 評分細節 · 資安產業觀察站</title>
+<style>
+:root{--green:#56664d;--ink:#383d35;--sage:#93a187;--earth:#a38b70;--paper:#f1f0e8;--line:#d9dcd0;--up:#b05a45;--down:#56664d}
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;line-height:1.75}
+h1,h2,h3{font-family:'Noto Serif TC','PMingLiU',serif;font-weight:600;line-height:1.35}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+header{border-bottom:1px solid var(--line);background:#faf9f5}
+.brandbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:.8rem;color:var(--green);letter-spacing:.12em}
+.hero{padding:34px 0 26px}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3rem);letter-spacing:.1em;margin:0 0 8px}
+.hero .sub{color:var(--green);letter-spacing:.06em;margin:0 0 18px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.78rem}
+.meta span{border:1px solid var(--line);background:var(--paper);padding:4px 12px;border-radius:2px}
+section{padding:30px 0 8px}
+h2{font-size:1.5rem;letter-spacing:.08em;margin:0 0 4px;border-left:4px solid var(--sage);padding-left:12px}
+h2 small{font-size:.75rem;color:var(--earth);letter-spacing:.15em;font-family:'Noto Sans TC',sans-serif;font-weight:400;margin-left:10px}
+h3{font-size:1.02rem;color:var(--green);margin:26px 0 12px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px}
+.card{border:1px solid var(--line);background:#fff;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-top .name{font-family:'Noto Serif TC','PMingLiU',serif;font-size:1.12rem;font-weight:600}
+.card-top .code{font-size:.7rem;color:var(--earth);letter-spacing:.06em;white-space:nowrap}
+.biz{font-size:.74rem;color:#7a7f74;min-height:2.2em}
+.price-row{display:flex;align-items:baseline;gap:10px}
+.price{font-size:1.5rem;font-weight:700;letter-spacing:.02em}
+.unit{font-size:.7rem;color:#7a7f74}
+.chg{font-size:.8rem;font-weight:600}
+.chg.up{color:var(--up)}.chg.down{color:var(--down)}.chg.flat{color:#7a7f74}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:.76rem;border-top:1px dashed var(--line);padding-top:10px}
+.stats small{display:block;color:#8b9083;font-size:.66rem;letter-spacing:.08em}
+.score-ph{margin-top:auto;border:1px dashed var(--sage);background:var(--paper);color:var(--green);font-size:.72rem;text-align:center;padding:7px 4px;letter-spacing:.1em}
+.score-box{margin-top:auto;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:7px}
+.score-line{display:flex;align-items:baseline;gap:8px}
+.score-num{font-size:1.55rem;font-weight:700;color:var(--green);font-family:'Noto Serif TC','PMingLiU',serif;line-height:1}
+.score-max{font-size:.68rem;color:#8b9083}
+.verdict{margin-left:auto;font-size:.66rem;padding:2px 8px;border-radius:2px;letter-spacing:.04em;border:1px solid var(--line);background:var(--paper);color:#6d7266;white-space:nowrap}
+.verdict.v-buy{color:#fff;background:var(--green);border-color:var(--green)}
+.verdict.v-careful{color:var(--green);background:#fff;border-color:var(--sage)}
+.verdict.v-watch{color:var(--earth);background:#fff;border-color:var(--earth)}
+.verdict.v-fail{color:var(--up);background:#fff;border-color:var(--up)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 5px}
+.chips span{border:1px solid var(--line);background:var(--paper);color:#6d7266;font-size:.62rem;padding:1px 3px;text-align:center;white-space:nowrap;overflow:hidden}
+.chips span.z{color:#b9bdb2;background:transparent}
+.score-vals{font-size:.66rem;color:#6d7266}
+.buy-point{font-size:.72rem;color:#6d7266}
+.buy-point b{color:var(--green)}
+.buy-point.hit b{color:var(--up)}
+.score-notes{font-size:.62rem;color:#8b9083;line-height:1.5}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.news-item{border:1px solid var(--line);background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.news-meta{display:flex;gap:10px;align-items:center;font-size:.66rem;color:#8b9083;letter-spacing:.05em}
+.news-src{color:var(--earth);border:1px solid var(--line);background:var(--paper);padding:1px 7px;border-radius:2px}
+.news-title{font-size:.88rem;font-weight:600;color:var(--ink);text-decoration:none;line-height:1.5}
+.news-title:hover{color:var(--green);text-decoration:underline}
+.news-sum{font-size:.72rem;color:#6d7266;line-height:1.6}
+.news-foot{font-size:.7rem;color:#8b9083;margin-top:10px}
+.news-orig{font-size:.64rem;color:#9aa091;line-height:1.45;margin-top:auto;word-break:break-word}
+.name-link{color:inherit;text-decoration:none;border-bottom:1px dotted var(--sage)}
+.name-link:hover{color:var(--green)}
+.note{border:1px solid var(--line);background:var(--paper);padding:16px 20px;font-size:.82rem;margin:14px 0}
+.note b{color:var(--green)}
+footer{margin-top:44px;border-top:1px solid var(--line);background:var(--paper);padding:26px 0 34px;font-size:.78rem;color:#6d7266}
+footer .motto{font-family:'Noto Serif TC','PMingLiU',serif;color:var(--green);font-size:1rem;letter-spacing:.2em;margin-bottom:8px}
+.disclaim{margin-top:10px;color:#8b9083}
+
+.back{display:inline-block;font-size:.75rem;color:var(--green);text-decoration:none;border:1px solid var(--line);background:var(--paper);padding:4px 14px;margin:18px 0 0;letter-spacing:.08em}
+.back:hover{border-color:var(--sage)}
+.stock-head{padding:10px 0 4px}
+.stock-head h1{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 6px;letter-spacing:.06em}
+.stock-head h1 .code-pill{font-size:.85rem;color:var(--earth);border:1px solid var(--line);background:var(--paper);padding:2px 10px;border-radius:2px;vertical-align:middle;margin-left:10px;font-family:'Noto Sans TC',sans-serif;font-weight:400}
+.stock-head .sub{color:#6d7266;font-size:.85rem;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kpi{border:1px solid var(--line);background:#fff;padding:10px 12px}
+.kpi small{display:block;color:#8b9083;font-size:.66rem;letter-spacing:.08em;margin-bottom:3px}
+.kpi b{font-size:1.02rem;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:.78rem;margin:10px 0}
+.tbl th{background:var(--paper);color:var(--green);font-weight:600;text-align:right;padding:6px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right}
+.tbl td.zero{color:#b9bdb2}
+.tbl tr.total td{font-weight:700;color:var(--green);border-top:2px solid var(--sage);background:#fbfaf6}
+.tbl .num{font-variant-numeric:tabular-nums}
+.sec-note{font-size:.74rem;color:#8b9083;margin:6px 0 0;line-height:1.6}
+.pill{display:inline-block;font-size:.74rem;padding:3px 12px;border-radius:2px;border:1px solid var(--line);background:var(--paper);color:#6d7266;letter-spacing:.05em}
+.pill.v-buy{color:#fff;background:var(--green);border-color:var(--green)}
+.pill.v-careful{color:var(--green);background:#fff;border-color:var(--sage)}
+.pill.v-watch{color:var(--earth);background:#fff;border-color:var(--earth)}
+.pill.v-expensive{color:#8b9083;background:#fff}
+.pill.v-fail{color:var(--up);background:#fff;border-color:var(--up)}
+.notes-list{font-size:.8rem;color:#6d7266;padding-left:1.3em;margin:8px 0}
+.notes-list li{margin:3px 0}
+.data-foot{font-size:.72rem;color:#8b9083;border:1px solid var(--line);background:var(--paper);padding:10px 14px;margin:14px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brandbar"><span>耘霓創研室 YUNNI LAB</span><span>財金研究室 · FINANCIAL RESEARCH</span></div>
+  <a class="back" href="../index.html">← 返回觀察站</a>
+  <div class="stock-head">
+    <h1>Okta<span class="code-pill">OKTA</span></h1>
+    <p class="sub">身分安全 · 登入與身分管理　<span class="pill v-fail">不合格</span></p>
+  </div>
+</div></header>
+<main class="wrap">
+<section><h2>行情總覽<small>QUOTE</small></h2>
+<div class="kpis">
+  <div class="kpi"><small>現價（USD）</small><b>224.23</b> <span class="chg up">▲ +0.16%</span></div>
+  <div class="kpi"><small>52 週區間</small><b>62.66 – 244.99</b></div>
+  <div class="kpi"><small>市值</small><b>US$39.5 B</b></div>
+  <div class="kpi"><small>PER（TTM）</small><b>107.3</b></div>
+  <div class="kpi"><small>殖利率</small><b>—</b></div>
+  <div class="kpi"><small>財報年數</small><b>5 年</b></div>
+</div></section>
+<section><h2>評分明細<small>SCORE BREAKDOWN · 滿分 95</small></h2><table class="tbl"><tr><th>項目</th><th>得分</th><th>滿分</th><th>現值</th><th style="text-align:left">判定依據</th></tr><tr><td>PER</td><td class="zero">0</td><td>10</td><td>171.2</td><td style="text-align:left">＜12→10 分；12–15→5 分；≥15→0 分</td></tr><tr><td>ROE 平均</td><td class="zero">0</td><td>20</td><td>-1.4%</td><td style="text-align:left">＞15%→10 分；且持續向上→再加 10 分</td></tr><tr><td>IRR</td><td class="zero">0</td><td>20</td><td>—</td><td style="text-align:left">＞15%→20 分；12–15%→10 分；＜12%→0 分</td></tr><tr><td>高配息或買回庫藏股</td><td class="zero">0</td><td>10</td><td>—</td><td style="text-align:left">配息率≥40% 或庫藏股買回（手動）→10 分</td></tr><tr><td>市值龍頭</td><td class="zero">0</td><td>5</td><td>第 7 名</td><td style="text-align:left">市值前三大或主理人認定龍頭→5 分</td></tr><tr><td>RIR 再投率</td><td class="zero">0</td><td>10</td><td>—</td><td style="text-align:left">RIR（＝1−配息率）＜80%→10 分</td></tr><tr><td>簡單不變企業</td><td class="zero">0</td><td>5</td><td>待主理人輸入</td><td style="text-align:left">手動判定；科技／變動型→0 分</td></tr><tr><td>GDP 高低點</td><td class="zero">0</td><td>10</td><td>待主理人輸入</td><td style="text-align:left">低點→10 分；高點→0 分（手動判定）</td></tr><tr><td>常利（淨利）</td><td>5</td><td>5</td><td>US$235 M（2026）</td><td style="text-align:left">≥五億台幣或≥七千五百萬美元→5 分</td></tr><tr class="total"><td>總分</td><td>5</td><td>95</td><td colspan="2" style="text-align:left">不合格</td></tr></table></section>
+<section><h2>甜蜜買點<small>CHEAP$ / NO CHEAP$</small></h2><div class="kpis"><div class="kpi"><small>現價</small><b>US$ 224.23</b></div></div><table class="tbl"><tr><th>年度 EPS</th><th>2023</th><th>2024</th><th>2025</th><th>2026</th></tr><tr><td>稀釋 EPS</td><td class="num">-5.16</td><td class="num">-2.17</td><td class="num">0.06</td><td class="num">1.31</td></tr></table><p class="sec-note">本檔 GAAP EPS 平均≤0 或資料不足，甜蜜買點公式不適用（以 0 分計並附註）。</p></section>
+<section><h2>IRR 投影鏈<small>FUTURE / CORRECT / PAST IRR</small></h2><div class="kpis"><div class="kpi"><small>Future IRR（八年投影）</small><b>—</b></div><div class="kpi"><small>Correct IRR 公式</small><b>—</b></div><div class="kpi"><small>採用 IRR</small><b>—</b></div></div><p class="sec-note">採用規則（Excel I8）：ROE 平均≥35% 時改用還原價公式 0.15×(NO_Cheap−Price)/(NO_Cheap−Cheap)；否則採八年投影 Future IRR。</p><p class="sec-note">Past IRR＝65.72%：假設 2022 年以區間中點 US$ 135.31 買進、領取各年配息、現在以現價賣出。</p><p class="sec-note">投影鏈不適用：NAV（每股淨值）或 EPS 資料不足（資料源無此欄位）；「採用 IRR」為可得資料之替代值。</p></section>
+<section><h2>註記<small>NOTES</small></h2><ul class="notes-list"><li>五年 EPS 平均≤0，甜蜜買點公式不適用</li><li>配息率無法計算（EPS≤0 或無資料）</li><li>IRR 無法計算（資料不足）</li><li>簡單不變企業：待主理人輸入</li><li>GDP 高低點：待主理人輸入</li></ul></section>
+<div class="data-foot">資料來源：yfinance（地端擷取）＋ Excel【IRRRIR表】公式移植 v0.1；評分生成時間：2026-12-23T19:04:28+08:00。本頁僅供研究參考，不構成任何投資建議。</div>
+</main>
+<footer><div class="wrap">
+  <div class="motto">靜心耕耘，自在探索。</div>
+  <div>耘霓創研室 YUNNI LAB · 財金研究室 · 資安產業觀察站 v0.5</div>
+  <div>頁面生成時間：2026-12-23 19:57（地端分析產出）</div>
+</div></footer>
+</body>
+</html>
