@@ -66,6 +66,30 @@ h3{font-size:1.02rem;color:var(--green);margin:26px 0 12px;letter-spacing:.08em}
 .name-link:hover{color:var(--green)}
 .note{border:1px solid var(--line);background:var(--paper);padding:16px 20px;font-size:.82rem;margin:14px 0}
 .note b{color:var(--green)}
+.score-doc{margin:28px 0 4px}
+.score-doc h2{margin-bottom:14px}
+.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.score-card{border:1px solid var(--line);background:#fff;padding:16px 18px 14px}
+.score-card h3{margin:0 0 8px}
+.score-lead{font-size:.78rem;color:#6d7266;margin:0 0 12px}
+.weight-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.weight-grid li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;border-bottom:1px dotted var(--line);padding-bottom:4px}
+.weight-grid b{font-family:'Noto Serif TC','PMingLiU',serif;color:var(--green);font-size:.95rem}
+.weight-grid b small{font-size:.62rem;color:#8b9083;font-family:'Noto Sans TC',sans-serif;margin-left:2px}
+.score-list{list-style:none;margin:0;padding:0;font-size:.82rem;color:#4a4f45}
+.score-list li{margin-bottom:9px;line-height:1.65;padding-left:1.1em;position:relative}
+.score-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--sage)}
+.score-list b{color:var(--green)}
+.tier{display:inline-block;font-size:.68rem;padding:1px 8px;border-radius:2px;border:1px solid var(--line);margin:3px 5px 0 0;white-space:nowrap}
+.t-buy{color:#fff;background:var(--green);border-color:var(--green)}
+.t-careful{color:var(--green);background:#fff;border-color:var(--sage)}
+.t-watch{color:var(--earth);background:#fff;border-color:var(--earth)}
+.t-fail{color:var(--up);background:#fff;border-color:var(--up)}
+.doc-notes{margin-top:14px;border:1px dashed var(--sage);background:var(--paper);padding:14px 18px 10px}
+.doc-notes h3{margin:0 0 8px}
+.doc-notes ul{margin:0;padding-left:1.2em;font-size:.78rem;color:#6d7266}
+.doc-notes li{margin-bottom:5px;line-height:1.6}
+@media (max-width:820px){.score-grid{grid-template-columns:1fr}}
 footer{margin-top:44px;border-top:1px solid var(--line);background:var(--paper);padding:26px 0 34px;font-size:.78rem;color:#6d7266}
 footer .motto{font-family:'Noto Serif TC','PMingLiU',serif;color:var(--green);font-size:1rem;letter-spacing:.2em;margin-bottom:8px}
 .disclaim{margin-top:10px;color:#8b9083}
@@ -86,11 +110,47 @@ footer .motto{font-family:'Noto Serif TC','PMingLiU',serif;color:var(--green);fo
       <span>價格成功：20/20</span>
       <span>評分完成：20/20</span>
       <span>產業新聞：25 則</span>
-      <span>v0.6</span>
+      <span>v0.7</span>
     </div>
   </div>
 </div></header>
-<main class="wrap"><section><h2>產業新聞<small>INDUSTRY NEWS · 近 5 日 · 共 25 則</small></h2><div class="news-grid"><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" target="_blank" rel="noopener">DNSSEC 缺陷讓攻擊者欺騙主要 DNS 解析器來驗證偽造的答案</a><div class="news-sum">DNSSEC 驗證中的一個缺陷允許三個廣泛使用的 DNS 解析器（BIND、Knot Resolver 和 PowerDNS Recursor）傳回不存在名稱的偽造位址，並將答案標記為已通過驗證。</div><div class="news-orig">DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html" target="_blank" rel="noopener">一日登陸 548 個 Linux 核心 CVE，以 14 年的本地核心記憶體讀取漏洞為首</a><div class="news-sum">Linux 核心專案昨天單日公佈了 548 個 CVE，比前兩週的總和增加了 71%。其中包括 TUN 網路驅動程式中存在 14 年歷史的缺陷，該缺陷允許未經授權的攻擊</div><div class="news-orig">548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">Redis 確認被盜憑證被用於在違規後獲得未經授權的訪問</a><div class="news-sum">該公司昨天表示，上週 Redis 開發系統遭到破壞時暴露的憑證已被用於獲得未經授權的存取。它已限制其發現的訪問，仍在查看</div><div class="news-orig">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html" target="_blank" rel="noopener">為什麼幫助台驗證必須雙向工作</a><div class="news-sum">來自「IT 服務台」的 Teams 訊息。 Teams 將寄件者標記為外部，但該要求聽起來很常規。員工信箱出現問題，IT 需要快速遠端會話來解決問題</div><div class="news-orig">Why Helpdesk Verification Has to Work Both Ways</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">駭客在新聞網站上部署 DarkSword 來竊取 iPhone 密碼、訊息和加密錢包</a><div class="news-sum">據觀察，阿聯酋、土耳其、阿根廷、委內瑞拉、奈及利亞和喬治亞的九個新聞網站群集為 Coruna 和 DarkSword 漏洞利用鏈提供服務。這包括 Khaleej T 的網站</div><div class="news-orig">Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener">Scylla 攻擊者重新使用被盜憑證 ScyllaDB 已從 Jenkins 中刪除</a><div class="news-sum">據 NebuSec 稱，上週闖入 Scylla Cloud 的攻擊者於週六再次入侵，使用的是 ScyllaDB 已從其 Jenkins 建置伺服器中刪除的被盜憑證。</div><div class="news-orig">Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener">遊戲市場 itch.io 披露影響早期用戶的資料洩露</a><div class="news-sum">獨立遊戲市場 itch.io 披露了一起資料外洩事件，此前駭客竊取了 2015 年 4 月之前註冊的帳戶資訊以及舊伺服器上的網站原始碼。 [...]</div><div class="news-orig">Game marketplace itch.io discloses data breach affecting early users</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener">金融服務巨擘 Voya 揭露影響顧問的資料外洩事件</a><div class="news-sum">美國金融服務公司 Voya Financial 揭露了一起資料外洩事件，此前攻擊者攻破了該公司的線上入口網站並竊取了數千名財務顧問的個人資訊。 [...]</div><div class="news-orig">Financial services giant Voya discloses data breach affecting advisors</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">ServiceNow 警告 AI Platform 零日攻擊被利用</a><div class="news-sum">ServiceNow 警告客戶修補其 AI 平台中的一個嚴重嚴重的零日漏洞，威脅者一直在利用該漏洞。 [...]</div><div class="news-orig">ServiceNow warns of AI Platform zero-day exploited in attacks</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/" target="_blank" rel="noopener">男子承認在 1.9 億美元竊盜案中洗錢被盜加密貨幣</a><div class="news-sum">一名擁有以色列和俄羅斯雙重國籍的公民承認，他在 2022 年 8 月的 Nomad Bridge 加密貨幣盜竊案中竊取了近 300 萬美元，這是 DeFi（去中心化金融機構）最大的駭客攻擊之一。</div><div class="news-orig">Man pleads guilty to laundering crypto stolen in $190 million heist</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/sompo-japan-insurance-reports-massive-data-breach-involving-third-party-provider" target="_blank" rel="noopener">日本財產保險 (Sompo Japan Insurance) 報告涉及第三方提供者的大規模資料洩露</a><div class="news-sum"></div><div class="news-orig">Sompo Japan Insurance reports massive data breach involving third-party provider</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/cisa-adds-servicenow-and-apple-vulnerabilities-to-known-exploited-catalog" target="_blank" rel="noopener">CISA 將 ServiceNow 和 Apple 漏洞加入已知的被利用目錄中</a><div class="news-sum"></div><div class="news-orig">CISA adds ServiceNow and Apple vulnerabilities to known exploited catalog</div></div></div><div class="news-foot">標題與摘要為機器翻譯（Google Translate／MyMemory）之繁體中文，英文原文列於各則下方、連結原文；來源：國際資安媒體 RSS。</div></section><div class="note"><b>評分說明：</b>九項指標、滿分 95 分（董監持股指標已移除），公式移植自 Excel【IRRRIR表】：PER 10／ROE 20／IRR 20／配息或庫藏股 10／市值龍頭 5／RIR 10／簡單不變企業 5／GDP 10／常利 5。「甜蜜買點」＝五年 EPS 平均 × 12（12 倍還原價）；「IRR」為八年投影內部報酬率（ROE 平均 ≥35% 或 NAV 不足時改用還原價公式）。判定：IRR＜12% 為「貴了」；總分 ≥90 買進、≥70 謹慎考慮、≥60 觀察、＜60 不合格。「簡單不變企業」與「GDP 高低點」待主理人輸入，目前以 0 分計；GAAP 虧損股之 PER／甜蜜買點公式不適用，以 0 分計並附註。財報年數標 <b>*</b> 者為上市歷史不足或年數少於 5 年。</div><section><h2>台股資安股<small>TAIWAN · 上市 .TW / 上櫃 .TWO</small></h2><h3>資安服務（2）</h3><div class="grid"><div class="card">
+<main class="wrap"><section><h2>產業新聞<small>INDUSTRY NEWS · 近 5 日 · 共 25 則</small></h2><div class="news-grid"><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" target="_blank" rel="noopener">DNSSEC 缺陷讓攻擊者欺騙主要 DNS 解析器來驗證偽造的答案</a><div class="news-sum">DNSSEC 驗證中的一個缺陷允許三個廣泛使用的 DNS 解析器（BIND、Knot Resolver 和 PowerDNS Recursor）傳回不存在名稱的偽造位址，並將答案標記為已通過驗證。</div><div class="news-orig">DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html" target="_blank" rel="noopener">一日登陸 548 個 Linux 核心 CVE，以 14 年的本地核心記憶體讀取漏洞為首</a><div class="news-sum">Linux 核心專案昨天單日公佈了 548 個 CVE，比前兩週的總和增加了 71%。其中包括 TUN 網路驅動程式中存在 14 年歷史的缺陷，該缺陷允許未經授權的攻擊</div><div class="news-orig">548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html" target="_blank" rel="noopener">Redis 確認被盜憑證被用於在違規後獲得未經授權的訪問</a><div class="news-sum">該公司昨天表示，上週 Redis 開發系統遭到破壞時暴露的憑證已被用於獲得未經授權的存取。它已限制其發現的訪問，仍在查看</div><div class="news-orig">Redis Confirms Stolen Credentials Were Used to Gain Unauthorized Access After Breach</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html" target="_blank" rel="noopener">為什麼幫助台驗證必須雙向工作</a><div class="news-sum">來自「IT 服務台」的 Teams 訊息。 Teams 將寄件者標記為外部，但該要求聽起來很常規。員工信箱出現問題，IT 需要快速遠端會話來解決問題</div><div class="news-orig">Why Helpdesk Verification Has to Work Both Ways</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">駭客在新聞網站上部署 DarkSword 來竊取 iPhone 密碼、訊息和加密錢包</a><div class="news-sum">據觀察，阿聯酋、土耳其、阿根廷、委內瑞拉、奈及利亞和喬治亞的九個新聞網站群集為 Coruna 和 DarkSword 漏洞利用鏈提供服務。這包括 Khaleej T 的網站</div><div class="news-orig">Hackers Deploy DarkSword on News Sites to Steal iPhone Passwords, Messages and Crypto Wallets</div></div><div class="news-item"><div class="news-meta"><span class="news-src">The Hacker News</span><span>2026-12-23</span></div><a class="news-title" href="https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html" target="_blank" rel="noopener">Scylla 攻擊者重新使用被盜憑證 ScyllaDB 已從 Jenkins 中刪除</a><div class="news-sum">據 NebuSec 稱，上週闖入 Scylla Cloud 的攻擊者於週六再次入侵，使用的是 ScyllaDB 已從其 Jenkins 建置伺服器中刪除的被盜憑證。</div><div class="news-orig">Scylla Attacker Got Back In Using Stolen Credentials ScyllaDB Had Already Deleted From Jenkins</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/game-marketplace-itchio-discloses-data-breach-affecting-early-users/" target="_blank" rel="noopener">遊戲市場 itch.io 披露影響早期用戶的資料洩露</a><div class="news-sum">獨立遊戲市場 itch.io 披露了一起資料外洩事件，此前駭客竊取了 2015 年 4 月之前註冊的帳戶資訊以及舊伺服器上的網站原始碼。 [...]</div><div class="news-orig">Game marketplace itch.io discloses data breach affecting early users</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/voya-financial-discloses-data-breach-exposing-financial-advisors-info/" target="_blank" rel="noopener">金融服務巨擘 Voya 揭露影響顧問的資料外洩事件</a><div class="news-sum">美國金融服務公司 Voya Financial 揭露了一起資料外洩事件，此前攻擊者攻破了該公司的線上入口網站並竊取了數千名財務顧問的個人資訊。 [...]</div><div class="news-orig">Financial services giant Voya discloses data breach affecting advisors</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">ServiceNow 警告 AI Platform 零日攻擊被利用</a><div class="news-sum">ServiceNow 警告客戶修補其 AI 平台中的一個嚴重嚴重的零日漏洞，威脅者一直在利用該漏洞。 [...]</div><div class="news-orig">ServiceNow warns of AI Platform zero-day exploited in attacks</div></div><div class="news-item"><div class="news-meta"><span class="news-src">BleepingComputer</span><span>2026-12-23</span></div><a class="news-title" href="https://www.bleepingcomputer.com/news/security/man-pleads-guilty-to-laundering-crypto-stolen-in-190-million-heist/" target="_blank" rel="noopener">男子承認在 1.9 億美元竊盜案中洗錢被盜加密貨幣</a><div class="news-sum">一名擁有以色列和俄羅斯雙重國籍的公民承認，他在 2022 年 8 月的 Nomad Bridge 加密貨幣盜竊案中竊取了近 300 萬美元，這是 DeFi（去中心化金融機構）最大的駭客攻擊之一。</div><div class="news-orig">Man pleads guilty to laundering crypto stolen in $190 million heist</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/sompo-japan-insurance-reports-massive-data-breach-involving-third-party-provider" target="_blank" rel="noopener">日本財產保險 (Sompo Japan Insurance) 報告涉及第三方提供者的大規模資料洩露</a><div class="news-sum"></div><div class="news-orig">Sompo Japan Insurance reports massive data breach involving third-party provider</div></div><div class="news-item"><div class="news-meta"><span class="news-src">SC Magazine</span><span>2026-12-23</span></div><a class="news-title" href="https://www.scworld.com/brief/cisa-adds-servicenow-and-apple-vulnerabilities-to-known-exploited-catalog" target="_blank" rel="noopener">CISA 將 ServiceNow 和 Apple 漏洞加入已知的被利用目錄中</a><div class="news-sum"></div><div class="news-orig">CISA adds ServiceNow and Apple vulnerabilities to known exploited catalog</div></div></div><div class="news-foot">標題與摘要為機器翻譯（Google Translate／MyMemory）之繁體中文，英文原文列於各則下方、連結原文；來源：國際資安媒體 RSS。</div></section><div class="score-doc">
+<h2>評分說明<small>SCORING GUIDE · 九項指標・滿分 95 分</small></h2>
+<div class="score-grid">
+<section class="score-card">
+<h3>評分組成與權重</h3>
+<p class="score-lead">公式移植自 Excel【IRRRIR表】；董監持股指標已移除。</p>
+<ul class="weight-grid">
+<li><span>ROE</span><b>20<small>分</small></b></li>
+<li><span>IRR</span><b>20<small>分</small></b></li>
+<li><span>PER</span><b>10<small>分</small></b></li>
+<li><span>配息或庫藏股</span><b>10<small>分</small></b></li>
+<li><span>RIR</span><b>10<small>分</small></b></li>
+<li><span>GDP</span><b>10<small>分</small></b></li>
+<li><span>市值龍頭</span><b>5<small>分</small></b></li>
+<li><span>簡單不變企業</span><b>5<small>分</small></b></li>
+<li><span>常利</span><b>5<small>分</small></b></li>
+</ul>
+</section>
+<section class="score-card">
+<h3>關鍵公式與判定</h3>
+<ul class="score-list">
+<li><b>甜蜜買點</b>＝五年 EPS 平均 × 12（12 倍還原價）。</li>
+<li><b>IRR</b>＝八年投影內部報酬率；ROE 平均 ≥35% 或 NAV 不足時改用還原價公式。</li>
+<li><b>貴了警戒</b>：IRR＜12%。</li>
+<li><b>總分分級</b>：<span class="tier t-buy">≥90 買進</span><span class="tier t-careful">≥70 謹慎考慮</span><span class="tier t-watch">≥60 觀察</span><span class="tier t-fail">＜60 不合格</span></li>
+</ul>
+</section>
+</div>
+<div class="doc-notes">
+<h3>註記</h3>
+<ul>
+<li>「簡單不變企業」與「GDP 高低點」待主理人輸入，目前以 0 分計。</li>
+<li>GAAP 虧損股之 PER／甜蜜買點公式不適用，以 0 分計並附註。</li>
+<li>財報年數標 <b>*</b> 者為上市歷史不足或年數少於 5 年。</li>
+</ul>
+</div>
+</div><section><h2>台股資安股<small>TAIWAN · 上市 .TW / 上櫃 .TWO</small></h2><h3>資安服務（2）</h3><div class="grid"><div class="card">
   <div class="card-top"><span class="name"><a class="name-link" href="stock/7765_TW.html">中華資安</a></span><span class="code">7765.TW</span></div>
   <div class="biz">資安監控、事件應變、網路防護</div>
   <div class="price-row"><span class="price">589.00</span><span class="unit">元</span><span class="chg up">▲ +3.88%</span></div>
@@ -333,9 +393,9 @@ footer .motto{font-family:'Noto Serif TC','PMingLiU',serif;color:var(--green);fo
 </div></div></section></main>
 <footer><div class="wrap">
   <div class="motto">靜心耕耘，自在探索。</div>
-  <div>耘霓創研室 YUNNI LAB · 財金研究室 · 資安產業觀察站 v0.6</div>
+  <div>耘霓創研室 YUNNI LAB · 財金研究室 · 資安產業觀察站 v0.7</div>
   <div><a class="back-home" href="https://yunni-lab.nini-ntut113.chatgpt.site/">← 回到耘霓創研室</a></div>
-  <div>頁面生成時間：2026-12-23 22:21（地端分析產出）</div>
+  <div>頁面生成時間：2026-12-24 17:10（地端分析產出）</div>
   <div class="disclaim">本站內容僅供研究參考，不構成任何投資建議；數據來自公開資料源，正確性以原始來源為準。</div>
 </div></footer>
 </body>
